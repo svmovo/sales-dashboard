@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المبيعات | نموذج داشبورد</title>
+<meta name="description" content="لوحة تحكم مبيعات تفاعلية — نموذج تدريبي من تصميم وبرمجة سامح محمود.">
+<meta name="theme-color" content="#0A0F16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <div class="brand"><span class="mark">s</span><span>Sales<b>Board</b></span></div>
+    <nav class="snav">
+      <a class="on" href="#"><i>▤</i> نظرة عامة</a>
+      <a href="#"><i>◔</i> الطلبات</a>
+      <a href="#"><i>▦</i> المنتجات</a>
+      <a href="#"><i>◍</i> العملاء</a>
+      <a href="#"><i>⚙</i> الإعدادات</a>
+    </nav>
+    <div class="side-note">
+      <p>نموذج تدريبي</p>
+      <span>بيانات وهمية للعرض بس</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <p class="hello">مساء الخير، سامح</p>
+        <h1>ملخص المبيعات</h1>
+      </div>
+      <div class="top-actions">
+        <div class="seg" role="group" aria-label="المدة">
+          <button class="on" data-period="week">أسبوع</button>
+          <button data-period="month">شهر</button>
+          <button data-period="year">سنة</button>
+        </div>
+        <button class="ghost">تصدير</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <article class="kpi">
+        <div class="kpi-top"><span>إجمالي المبيعات</span><i class="up">+12.4%</i></div>
+        <strong id="kpi-sales">—</strong>
+        <div class="spark"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="0,26 15,22 30,24 45,15 60,18 75,10 90,13 105,6 120,8"/></svg></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-top"><span>عدد الطلبات</span><i class="up">+8.1%</i></div>
+        <strong id="kpi-orders">—</strong>
+        <div class="spark"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="0,22 15,26 30,18 45,20 60,12 75,16 90,9 105,12 120,5"/></svg></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-top"><span>متوسط الطلب</span><i class="down">-2.3%</i></div>
+        <strong id="kpi-aov">—</strong>
+        <div class="spark"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="0,12 15,16 30,13 45,19 60,15 75,21 90,18 105,23 120,20"/></svg></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-top"><span>معدل الإرجاع</span><i class="up">-0.6%</i></div>
+        <strong id="kpi-return">—</strong>
+        <div class="spark"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline points="0,8 15,12 30,9 45,14 60,11 75,17 90,15 105,20 120,18"/></svg></div>
+      </article>
+    </section>
+
+    <section class="charts">
+      <article class="panel big">
+        <div class="panel-head">
+          <div>
+            <h2>المبيعات على مدار الفترة</h2>
+            <p id="chart-sub">آخر 7 أيام</p>
+          </div>
+          <span class="legend"><i></i> مبيعات</span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="lineChart" viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-label="مخطط المبيعات">
+            <defs>
+              <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3ED598" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#3ED598" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="grid" id="gridLines"></g>
+            <path id="areaPath" fill="url(#fill)" d=""/>
+            <path id="linePath" fill="none" stroke="#3ED598" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d=""/>
+            <g id="dots"></g>
+          </svg>
+          <div class="xlabels" id="xlabels"></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><h2>حسب القناة</h2></div>
+        <div class="bars" id="bars"></div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-head">
+        <div>
+          <h2>آخر الطلبات</h2>
+          <p>اضغط على عمود «المبلغ» للترتيب</p>
+        </div>
+        <button class="ghost sm" id="sortBtn">ترتيب حسب المبلغ</button>
+      </div>
+      <div class="table-scroll">
+        <table id="ordersTable">
+          <thead>
+            <tr><th>الطلب</th><th>العميل</th><th>القناة</th><th>المبلغ</th><th>الحالة</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">نموذج تدريبي من تصميم وبرمجة <strong>سامح محمود</strong> — البيانات وهمية.</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
